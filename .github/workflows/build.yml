@@ -16,8 +16,20 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Setup Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Make scripts executable
+        run: |
+          chmod +x gradlew
+          chmod +x tools/bergamot/build-android.sh
+          chmod +x tools/fetch-sherpa-onnx.sh
+
+      - name: Fetch sherpa-onnx libraries
+        run: ./tools/fetch-sherpa-onnx.sh
+
+      - name: Build Bergamot native library
+        run: ./tools/bergamot/build-android.sh
 
       - name: Build with Gradle
         run: ./gradlew assembleDebug
@@ -27,4 +39,3 @@ jobs:
         with:
           name: DictateKeyboard-debug
           path: app/build/outputs/apk/debug/*.apk
-          
