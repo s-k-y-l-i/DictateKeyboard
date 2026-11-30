@@ -16,8 +16,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK and NDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android NDK
+        run: |
+          sdkmanager --licenses || true
+          sdkmanager "ndk;26.3.11579264"
 
       - name: Make scripts executable
         run: |
